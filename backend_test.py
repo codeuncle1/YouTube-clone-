@@ -299,7 +299,38 @@ class YouTubeCloneBackendTester:
         except Exception as e:
             self.log_result("video_management", "List Videos", False, f"Exception: {str(e)}")
         
-        # Test 2: Get video details
+        # Test 2: Get video details (should work for non-existent video)
+        dummy_video_id = "non-existent-video"
+        try:
+            response = requests.get(f"{self.base_url}/videos/{dummy_video_id}")
+            
+            if response.status_code == 404:
+                self.log_result("video_management", "Get Video Details Structure", True, 
+                              "Video details endpoint correctly returns 404 for non-existent video", response.status_code)
+            else:
+                self.log_result("video_management", "Get Video Details Structure", False, 
+                              f"Unexpected response for non-existent video: {response.text}", response.status_code)
+        except Exception as e:
+            self.log_result("video_management", "Get Video Details Structure", False, f"Exception: {str(e)}")
+        
+        # Test 3: Get user videos (should work for non-existent user)
+        dummy_user_id = "non-existent-user"
+        try:
+            response = requests.get(f"{self.base_url}/videos/user/{dummy_user_id}")
+            
+            if response.status_code == 200:
+                videos = response.json()
+                if isinstance(videos, list):
+                    self.log_result("video_management", "Get User Videos Structure", True, 
+                                  f"User videos endpoint works, returned {len(videos)} videos for non-existent user", response.status_code)
+                else:
+                    self.log_result("video_management", "Get User Videos Structure", False, 
+                                  "User videos response is not a list", response.status_code)
+            else:
+                self.log_result("video_management", "Get User Videos Structure", False, 
+                              f"User videos endpoint failed: {response.text}", response.status_code)
+        except Exception as e:
+            self.log_result("video_management", "Get User Videos Structure", False, f"Exception: {str(e)}")
         if self.test_video_id:
             try:
                 response = requests.get(f"{self.base_url}/videos/{self.test_video_id}")
