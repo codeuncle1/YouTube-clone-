@@ -396,7 +396,7 @@ const MyVideos = () => {
 };
 
 const VideoPlayer = () => {
-  const { id } = useLocation().pathname.split('/').pop();
+  const id = useLocation().pathname.split('/').pop();
   const { user } = useAuth();
   const [video, setVideo] = useState(null);
   const [comments, setComments] = useState([]);
