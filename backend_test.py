@@ -339,7 +339,34 @@ class YouTubeCloneBackendTester:
             except Exception as e:
                 self.log_result("video_management", "Get User Videos", False, f"Exception: {str(e)}")
         
-        # Test 4: Like video
+        # Test 4: Like video (should require authentication)
+        dummy_video_id = "test-video-id"
+        try:
+            response = requests.post(f"{self.base_url}/videos/{dummy_video_id}/like")
+            
+            if response.status_code == 401:
+                self.log_result("video_management", "Like Video Authentication", True, 
+                              "Like endpoint correctly requires authentication", response.status_code)
+            else:
+                self.log_result("video_management", "Like Video Authentication", False, 
+                              f"Like should require authentication: {response.text}", response.status_code)
+        except Exception as e:
+            self.log_result("video_management", "Like Video Authentication", False, f"Exception: {str(e)}")
+        
+        # Test 5: Dislike video (should require authentication)
+        try:
+            response = requests.post(f"{self.base_url}/videos/{dummy_video_id}/dislike")
+            
+            if response.status_code == 401:
+                self.log_result("video_management", "Dislike Video Authentication", True, 
+                              "Dislike endpoint correctly requires authentication", response.status_code)
+            else:
+                self.log_result("video_management", "Dislike Video Authentication", False, 
+                              f"Dislike should require authentication: {response.text}", response.status_code)
+        except Exception as e:
+            self.log_result("video_management", "Dislike Video Authentication", False, f"Exception: {str(e)}")
+        
+        # Test with authenticated user if available
         if self.test_video_id and self.session_token:
             try:
                 cookies = {"session_token": self.session_token}
