@@ -513,6 +513,10 @@ class YouTubeCloneBackendTester:
         self.test_comments_system()
         
         self.print_summary()
+        
+        # Return success status
+        total_failed = sum(results["failed"] for results in self.results.values())
+        return total_failed == 0
     
     def print_summary(self):
         """Print test results summary"""
