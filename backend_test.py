@@ -386,7 +386,7 @@ class YouTubeCloneBackendTester:
         except Exception as e:
             self.log_result("video_management", "Like Video Authentication", False, f"Exception: {str(e)}")
         
-        # Test 5: Dislike video (should require authentication)
+        # Test 7: Dislike video (should require authentication)
         try:
             response = requests.post(f"{self.base_url}/videos/{dummy_video_id}/dislike")
             
