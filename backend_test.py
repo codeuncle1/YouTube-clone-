@@ -331,6 +331,8 @@ class YouTubeCloneBackendTester:
                               f"User videos endpoint failed: {response.text}", response.status_code)
         except Exception as e:
             self.log_result("video_management", "Get User Videos Structure", False, f"Exception: {str(e)}")
+        
+        # Test 4: Get video details with real video
         if self.test_video_id:
             try:
                 response = requests.get(f"{self.base_url}/videos/{self.test_video_id}")
