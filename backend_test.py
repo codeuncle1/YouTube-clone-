@@ -414,7 +414,7 @@ class YouTubeCloneBackendTester:
             except Exception as e:
                 self.log_result("video_management", "Like Video", False, f"Exception: {str(e)}")
         
-        # Test 6: Search videos
+        # Test 8: Search videos
         try:
             response = requests.get(f"{self.base_url}/videos/search/test")
             
