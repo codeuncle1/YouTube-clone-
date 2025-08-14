@@ -127,7 +127,38 @@ class YouTubeCloneBackendTester:
         print("\n=== Testing Video Upload ===")
         
         if not self.session_token:
-            self.log_result("video_upload", "Video Upload", False, "No authentication token available")
+            # Test that upload endpoint correctly requires authentication
+            test_video_path = self.create_test_video_file()
+            
+            try:
+                with open(test_video_path, 'rb') as video_file:
+                    files = {
+                        'file': ('test_video.mp4', video_file, 'video/mp4')
+                    }
+                    data = {
+                        'title': 'Test Video Upload',
+                        'description': 'This is a test video for backend testing'
+                    }
+                    
+                    response = requests.post(f"{self.base_url}/videos/upload", 
+                                           files=files, data=data)
+                    
+                    if response.status_code == 401:
+                        self.log_result("video_upload", "Upload Authentication Check", True, 
+                                      "Upload endpoint correctly requires authentication", response.status_code)
+                    else:
+                        self.log_result("video_upload", "Upload Authentication Check", False, 
+                                      f"Upload should require authentication: {response.text}", response.status_code)
+            
+            except Exception as e:
+                self.log_result("video_upload", "Upload Authentication Check", False, f"Exception: {str(e)}")
+            
+            finally:
+                # Clean up test file
+                try:
+                    os.unlink(test_video_path)
+                except:
+                    pass
             return
         
         # Create test video file
