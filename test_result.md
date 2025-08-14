@@ -263,11 +263,7 @@ metadata:
   run_ui: true
 
 test_plan:
-  current_focus:
-    - "Emergent Authentication Integration"
-    - "Video Upload and Storage"
-    - "Video Streaming and Playback"
-    - "Authentication UI and Flow"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
