@@ -171,11 +171,11 @@ async def create_session(response: Response, session_id: str = Header(..., alias
     
     await db.sessions.insert_one(session.dict())
     
-    # Set cookie
+    # Set cookie (expires_at is already UTC)
     response.set_cookie(
         key="session_token",
         value=session_token,
-        expires=expires_at,
+        expires=expires_at.replace(tzinfo=None),  # Remove timezone info for cookie
         path="/",
         httponly=True,
         secure=True,
