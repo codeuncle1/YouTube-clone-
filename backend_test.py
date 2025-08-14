@@ -353,7 +353,7 @@ class YouTubeCloneBackendTester:
             except Exception as e:
                 self.log_result("video_management", "Get Video Details", False, f"Exception: {str(e)}")
         
-        # Test 3: Get user videos
+        # Test 5: Get user videos with real user
         if self.test_user_id:
             try:
                 response = requests.get(f"{self.base_url}/videos/user/{self.test_user_id}")
